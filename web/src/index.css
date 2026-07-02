@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+
+  /* Amigo-inspired editorial brand palette — fixed across light/dark themes */
+  --terracotta: #a65e44;
+  --terracotta-dark: #8b4d37;
+  --terracotta-light: #c47e66;
+  --terracotta-muted: #f5ede9;
+  --navy: #1b2a3a;
+  --navy-light: #243b4d;
+  --ink: #111111;
+  --ink-muted: #6b6866;
+  --ink-faint: #9ca3af;
+  --paper: #ffffff;
+  --fog: #f9fafb;
+
+  /* Neutral slate surfaces */
+  --background: oklch(0.995 0.002 250);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+
+  /* Terracotta primary (Amigo brand accent) */
+  --primary: var(--terracotta);
+  --primary-foreground: #ffffff;
+
+  --secondary: oklch(0.97 0.005 250);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.97 0.005 250);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--terracotta-muted);
+  --accent-foreground: var(--terracotta-dark);
+
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.985 0.01 27);
+
+  --border: oklch(0.92 0.005 260);
+  --input: oklch(0.92 0.005 260);
+  --ring: var(--terracotta);
+
+  /* Ordinal aging ramp (blue, light -> dark, dataviz-validated — kept independent of brand color) */
+  --chart-1: #86b6ef;
+  --chart-2: #3987e5;
+  --chart-3: #256abf;
+  --chart-4: #184f95;
+
+  /* Status palette (dataviz reference, fixed) */
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+
+  --sidebar: oklch(0.985 0.003 250);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--terracotta);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--terracotta-muted);
+  --sidebar-accent-foreground: var(--terracotta-dark);
+  --sidebar-border: oklch(0.92 0.005 260);
+  --sidebar-ring: var(--terracotta);
+}
+
+.dark {
+  --background: oklch(0.16 0.01 260);
+  --foreground: oklch(0.97 0.005 250);
+  --card: oklch(0.2 0.015 260);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: oklch(0.2 0.015 260);
+  --popover-foreground: oklch(0.97 0.005 250);
+
+  --primary: var(--terracotta-light);
+  --primary-foreground: #1a1008;
+
+  --secondary: oklch(0.27 0.015 260);
+  --secondary-foreground: oklch(0.97 0.005 250);
+  --muted: oklch(0.27 0.015 260);
+  --muted-foreground: oklch(0.7 0.02 260);
+  --accent: rgba(196, 126, 102, 0.16);
+  --accent-foreground: var(--terracotta-light);
+
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.97 0.01 25);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--terracotta-light);
+
+  --chart-1: #6da7ec;
+  --chart-2: #3987e5;
+  --chart-3: #256abf;
+  --chart-4: #184f95;
+
+  --sidebar: oklch(0.19 0.015 260);
+  --sidebar-foreground: oklch(0.97 0.005 250);
+  --sidebar-primary: var(--terracotta-light);
+  --sidebar-primary-foreground: #1a1008;
+  --sidebar-accent: rgba(196, 126, 102, 0.16);
+  --sidebar-accent-foreground: var(--terracotta-light);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--terracotta-light);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+
+  --color-status-good: var(--status-good);
+  --color-status-warning: var(--status-warning);
+  --color-status-serious: var(--status-serious);
+  --color-status-critical: var(--status-critical);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Amigo brand tokens exposed as utilities: bg-terracotta, text-navy, border-ink, etc. */
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-dark: var(--terracotta-dark);
+  --color-terracotta-light: var(--terracotta-light);
+  --color-terracotta-muted: var(--terracotta-muted);
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-paper: var(--paper);
+  --color-fog: var(--fog);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  /* Editorial serif headings: tight leading, slight negative tracking */
+  .font-serif {
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+
+  /* Small-caps eyebrow labels used throughout the landing page */
+  .label-caps {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* Hide scrollbar on the horizontally-scrolling feature carousel */
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
