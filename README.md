@@ -68,3 +68,7 @@ Overdue invoices need follow-up when no recent follow-up exists or the last foll
 ## Portfolio Use Case
 
 AR Autopilot demonstrates how AI can augment finance operations without replacing auditable business rules. The system is designed around a practical AR analyst workflow: ingest invoice data, score risk, prioritize work, generate communication, and export the queue for team execution.
+
+## Deployment
+
+The `web/` app deploys to Vercel as a static Vite build plus three serverless functions (`web/api/health.ts`, `web/api/draft.ts`, `web/api/briefing.ts`) that proxy the Anthropic API. Set the project's Root Directory to `web` and configure `ANTHROPIC_API_KEY` (and optionally `ANTHROPIC_MODEL`) as an environment variable. Without a key, the deployed app still works end to end using deterministic templates instead of AI-generated content.
