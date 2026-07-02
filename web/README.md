@@ -1,45 +1,30 @@
-# AR Autopilot Web App
+# AR Autopilot Web Experience
 
-This is the React + Vite version of AR Autopilot. It provides the landing page, AR dashboard, CSV upload, action queue, email drafts, and optional AI copilot briefing.
+The web experience is the primary product surface for AR Autopilot. It combines a polished landing page, portfolio dashboard, risk drilldowns, action queue, email draft workflow, and AI copilot briefing into one healthcare AR interface.
 
-## Setup
+## Experience Highlights
 
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
+- Product landing page with a focused healthcare revenue-operations narrative.
+- Deep-linkable dashboard sections for aging, risk, action queue, email drafts, excluded invoices, and AI copilot.
+- Clickable stat cards and aging-bucket metrics that open the exact invoice set behind each number.
+- Customer risk sheet for account-level investigation without leaving the risk dashboard.
+- Responsive UI with dark mode and a quiet, operational design system.
+- Deterministic AR logic for aging, priority, follow-up status, and suggested actions.
+- AI-assisted daily briefing and email rewriting when enabled.
 
-The app works without an API key. When `ANTHROPIC_API_KEY` is blank, AI features are disabled and deterministic templates remain available.
+## Dashboard Areas
 
-## Environment
+- **AI Copilot:** summarizes the live AR portfolio and recommends the highest-impact actions.
+- **Aging:** shows invoice distribution across current and overdue aging buckets.
+- **Risk:** ranks customers by priority, oldest overdue invoice, and outstanding balance.
+- **Action Queue:** gives AR teams a filtered worklist for daily follow-up.
+- **Email Drafts:** provides review-ready customer communication in multiple tones.
+- **Excluded:** keeps paid and closed invoices visible but separate from active AR metrics.
 
-```bash
-ANTHROPIC_API_KEY=
-ANTHROPIC_MODEL=claude-sonnet-4-6
-PORT=8787
-```
+## Design Direction
 
-`npm run dev` starts both Vite and the local Express AI server. The server exposes:
+The interface is built for repeated operational use rather than marketing spectacle. It prioritizes scanability, dense but readable tables, direct navigation, clear status badges, and fast drilldowns from summary metrics to invoice-level evidence.
 
-- `GET /api/health`
-- `POST /api/draft`
-- `POST /api/briefing`
+## AI Role
 
-## Commands
-
-```bash
-npm run dev
-npm run build
-npm run lint
-npm run preview
-```
-
-## Source Layout
-
-- `src/lib/ar-logic.ts`: CSV validation, aging, priority, and risk scoring.
-- `src/lib/email-generator.ts`: deterministic email draft templates.
-- `src/lib/ai.ts`: frontend API calls for AI health, drafts, and streaming briefing.
-- `src/context/ar-data-context.tsx`: shared app state for invoice data and analysis.
-- `src/components/tabs/`: dashboard tab views.
-- `server/index.ts`: local Express API server backed by Anthropic when configured.
+AI is used for decision support and communication polish. The underlying invoice calculations remain deterministic and auditable, so users can trace every metric back to specific invoice rows.

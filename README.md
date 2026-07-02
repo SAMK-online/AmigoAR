@@ -1,76 +1,47 @@
 # AR Autopilot
 
-AR Autopilot is an AI-assisted accounts receivable prototype for healthcare revenue operations. It turns invoice CSVs into aging metrics, risk-ranked account views, a prioritized follow-up queue, review-ready email drafts, and an optional AI copilot briefing.
+AR Autopilot is a private product prototype for healthcare accounts receivable teams. It turns invoice data into an executive aging view, a prioritized follow-up queue, customer-level risk intelligence, and review-ready collection workflows.
 
-The repository contains two runnable experiences:
+This repository is a product showcase, not an open-source starter kit.
 
-- `web/`: the polished React + Vite app with landing page, dashboard, CSV upload, deterministic templates, and optional Anthropic-powered AI copilot endpoints.
-- `app.py`: the original Streamlit prototype with the same core AR aging and email-draft workflow, plus optional OpenAI draft polishing.
+## Product Vision
 
-## Features
+Accounts receivable teams lose time moving between spreadsheets, billing exports, aging reports, and manual follow-up notes. AR Autopilot brings those pieces into one workflow: understand the portfolio, identify the accounts that matter most, and act on follow-ups with clear, auditable logic.
 
-- CSV upload or bundled sample invoice data.
-- Aging buckets: `Current`, `1 to 30`, `31 to 60`, `61+`.
-- Priority labels: `Low`, `Medium`, `High`, `Escalation`.
-- Exclusion handling for paid, closed, or otherwise non-open invoices.
-- Follow-up-today logic based on overdue status and last follow-up date.
-- Reviewable friendly, firm, and escalation email drafts.
-- Action queue CSV export.
-- Optional AI briefing and email rewrite support in the React app.
+## Core Capabilities
 
-## React/Vite App
+- Invoice aging dashboard with `Current`, `1 to 30`, `31 to 60`, and `61+` views.
+- Risk-ranked accounts based on overdue age, invoice value, priority, and follow-up urgency.
+- Clickable dashboard metrics that drill directly into the invoices behind each number.
+- Customer risk sheet with contact details, open invoices, oldest overdue balance, follow-up status, and suggested actions.
+- Action queue for every open receivable, ordered by urgency and priority.
+- Review-ready email drafts for friendly reminders, firm reminders, and escalation outreach.
+- AI copilot briefing that summarizes the portfolio and recommends what the team should chase first.
+- CSV export for operational handoff to finance, billing, or account-management teams.
+- Automatic exclusion of paid, closed, and non-open invoices from active AR metrics.
 
-```bash
-cd web
-npm install
-cp .env.example .env
-npm run dev
-```
+## AI-Assisted Workflow
 
-Open the local Vite URL shown in the terminal. The app runs without an API key and falls back to deterministic email templates.
+AR Autopilot keeps the core accounting logic deterministic while using AI for human-facing work:
 
-To enable AI features in the React app, set `ANTHROPIC_API_KEY` in `web/.env`. The local Express server reads this value and exposes `/api/health`, `/api/draft`, and `/api/briefing`.
+- Daily AR briefing: a concise summary of portfolio risk and recommended actions.
+- Email rewrite support: turns deterministic templates into polished follow-up drafts.
+- Graceful fallback: template drafts remain available when AI services are disabled.
 
-Useful commands:
+The result is a workflow where analysts can trust the numbers and still move faster on communication-heavy work.
 
-```bash
-cd web
-npm run build
-npm run lint
-npm run preview
-```
+## Healthcare AR Focus
 
-## Streamlit Prototype
+The prototype is tailored for healthcare revenue operations, including:
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
-```
+- Multi-specialty provider groups.
+- Ambulatory surgery centers.
+- Behavioral health networks.
+- Diagnostic imaging groups.
+- Physical therapy and rehabilitation organizations.
+- Home health and specialty-care billing teams.
 
-The Streamlit app loads `data/sample_invoices.csv` by default. You can also upload a CSV from the sidebar.
-
-To enable optional OpenAI draft polishing in the Streamlit app, set `OPENAI_API_KEY`. `OPENAI_MODEL` can override the default model. Template drafts are always available without a key.
-
-## CSV Schema
-
-Required columns:
-
-- `customer_name`
-- `contact_name`
-- `customer_email`
-- `invoice_number`
-- `invoice_date`
-- `due_date`
-- `invoice_amount`
-- `status`
-- `last_followup_date`
-- `account_owner`
-
-Supported open AR statuses are `Open`, `Unpaid`, and `Pending`. Other statuses are shown as excluded and are not counted in outstanding AR metrics.
-
-## Aging And Priority Rules
+## Aging And Priority Logic
 
 - `Current`: due today or in the future.
 - `1 to 30`: 1-30 days overdue.
@@ -81,10 +52,19 @@ Supported open AR statuses are `Open`, `Unpaid`, and `Pending`. Other statuses a
 - `High`: 31-60 days overdue.
 - `Escalation`: 61+ days overdue or invoice amount above `$10,000`.
 
-An overdue invoice needs follow-up today when `last_followup_date` is blank or at least 7 days before the selected analysis date. Current invoices never need follow-up today.
+Overdue invoices need follow-up when no recent follow-up exists or the last follow-up is at least 7 days old. Current invoices never appear as follow-up due today.
 
-## Git Hygiene
+## Product Surfaces
 
-Do not commit real `.env` files, API keys, `node_modules`, build output, local Playwright logs, Python caches, or local assistant settings. Safe examples are committed as `.env.example` and `web/.env.example`.
+- Landing page presenting the product narrative and value proposition.
+- Dashboard metrics for total outstanding, overdue amount, overdue invoice count, and follow-ups due today.
+- Aging tab for bucket-level review and invoice filtering.
+- Risk tab for top accounts and detailed customer drilldowns.
+- Action queue tab for operational follow-up execution.
+- Email drafts tab for customer-ready communications.
+- AI copilot tab for portfolio-level decision support.
+- Excluded tab for paid, closed, or otherwise inactive invoices.
 
-For GitHub, use this project directory as the repository root. The parent directory is a separate Git worktree and contains unrelated personal files.
+## Portfolio Use Case
+
+AR Autopilot demonstrates how AI can augment finance operations without replacing auditable business rules. The system is designed around a practical AR analyst workflow: ingest invoice data, score risk, prioritize work, generate communication, and export the queue for team execution.
