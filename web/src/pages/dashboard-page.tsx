@@ -26,6 +26,7 @@ import { ExcludedTab } from "@/components/tabs/excluded-tab"
 
 import { useArData } from "@/context/ar-data-context"
 import { AGING_BUCKETS } from "@/lib/ar-logic"
+import { BUCKET_SLUGS } from "@/lib/aging-filter"
 import { currency, formatDate } from "@/lib/format"
 import { isDashboardTab } from "@/lib/dashboard-tabs"
 
@@ -145,6 +146,7 @@ export function DashboardPage() {
                     hint={`${summary.open_invoice_count} open invoices`}
                     Icon={CircleDollarSign}
                     accent="teal"
+                    to="/dashboard/aging"
                   />
                   <StatCard
                     label="Overdue amount"
@@ -152,6 +154,7 @@ export function DashboardPage() {
                     hint={`${summary.overdue_count} overdue invoices`}
                     Icon={Receipt}
                     accent="amber"
+                    to="/dashboard/aging?filter=overdue"
                   />
                   <StatCard
                     label="Overdue invoices"
@@ -159,6 +162,7 @@ export function DashboardPage() {
                     hint={`${summary.excluded_invoice_count} excluded`}
                     Icon={CalendarClock}
                     accent="amber"
+                    to="/dashboard/aging?filter=overdue"
                   />
                   <StatCard
                     label="Follow-ups today"
@@ -166,6 +170,7 @@ export function DashboardPage() {
                     hint="Overdue & 7+ days since contact"
                     Icon={BellRing}
                     accent="red"
+                    to="/dashboard/queue"
                   />
                 </section>
 
@@ -175,6 +180,7 @@ export function DashboardPage() {
                       key={bucket}
                       label={`${bucket} AR`}
                       value={currency(summary.bucket_amounts[bucket])}
+                      to={`/dashboard/aging?bucket=${BUCKET_SLUGS[bucket]}`}
                     />
                   ))}
                 </section>

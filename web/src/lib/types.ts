@@ -59,3 +59,10 @@ export interface RiskAccount {
   followups_due: number
   risk_score: number
 }
+
+export interface CustomerRiskDetail extends RiskAccount {
+  contact_name: string
+  customer_email: string
+  account_owner: string
+  invoices: Invoice[]
+}

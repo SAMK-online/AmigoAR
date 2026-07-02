@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Table,
@@ -8,11 +9,15 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { PriorityBadge } from "@/components/priority-badge"
+import { CustomerRiskSheet } from "@/components/customer-risk-sheet"
 import { topRiskAccounts } from "@/lib/ar-logic"
 import { preciseCurrency } from "@/lib/format"
 import type { Invoice, Priority } from "@/lib/types"
 
 export function RiskTab({ invoices }: { invoices: Invoice[] }) {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const selectedCustomer = searchParams.get("customer")
+
   const accounts = topRiskAccounts(invoices)
 
   const open = invoices.filter((i) => i.is_open_ar)
@@ -27,13 +32,18 @@ export function RiskTab({ invoices }: { invoices: Invoice[] }) {
     .map(([priority, v]) => ({ priority, ...v }))
     .sort((a, b) => b.amount - a.amount)
 
+  function openCustomer(name: string) {
+    setSearchParams({ customer: name })
+  }
+
   return (
     <div className="grid gap-4 lg:grid-cols-5">
       <Card className="lg:col-span-3">
         <CardHeader>
           <CardTitle>Top 5 highest-risk accounts</CardTitle>
           <CardDescription>
-            Ranked by highest priority, then oldest overdue and outstanding balance.
+            Ranked by highest priority, then oldest overdue and outstanding balance. Click a
+            row for the full risk breakdown.
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">
@@ -50,7 +60,11 @@ export function RiskTab({ invoices }: { invoices: Invoice[] }) {
             </TableHeader>
             <TableBody>
               {accounts.map((a) => (
-                <TableRow key={a.customer_name}>
+                <TableRow
+                  key={a.customer_name}
+                  onClick={() => openCustomer(a.customer_name)}
+                  className="cursor-pointer transition-colors hover:bg-accent/40"
+                >
                   <TableCell className="font-medium">{a.customer_name}</TableCell>
                   <TableCell className="text-right tabular-nums">{a.open_invoices}</TableCell>
                   <TableCell className="text-right tabular-nums">
@@ -100,6 +114,12 @@ export function RiskTab({ invoices }: { invoices: Invoice[] }) {
           </Table>
         </CardContent>
       </Card>
+
+      <CustomerRiskSheet
+        invoices={invoices}
+        customerName={selectedCustomer}
+        onClose={() => setSearchParams({})}
+      />
     </div>
   )
 }

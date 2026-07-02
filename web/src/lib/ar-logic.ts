@@ -1,6 +1,7 @@
 import type {
   AgingBucket,
   ArSummary,
+  CustomerRiskDetail,
   Invoice,
   Priority,
   RawRow,
@@ -349,6 +350,37 @@ export function topRiskAccounts(invoices: Invoice[], limit = 5): RiskAccount[] {
       )
     )
     .slice(0, limit)
+}
+
+/** Full risk detail for a single customer: aggregate stats plus every open invoice, oldest first. */
+export function customerRiskDetail(
+  invoices: Invoice[],
+  customerName: string
+): CustomerRiskDetail | null {
+  const rows = openArView(invoices).filter((i) => i.customer_name === customerName)
+  if (rows.length === 0) return null
+
+  const rankToPriority = Object.fromEntries(
+    Object.entries(PRIORITY_ORDER).map(([p, r]) => [r, p as Priority])
+  ) as Record<number, Priority>
+  const highestRank = Math.max(...rows.map((r) => r.priority_rank))
+
+  const sorted = [...rows].sort(byDesc((r) => r.priority_rank, (r) => r.days_overdue))
+  const contact = sorted[0]
+
+  return {
+    customer_name: customerName,
+    contact_name: contact.contact_name,
+    customer_email: contact.customer_email,
+    account_owner: contact.account_owner,
+    open_invoices: rows.length,
+    outstanding_amount: sum(rows.map((r) => r.invoice_amount)),
+    oldest_days_overdue: Math.max(...rows.map((r) => r.days_overdue)),
+    highest_priority: rankToPriority[highestRank],
+    followups_due: rows.filter((r) => r.needs_followup_today).length,
+    risk_score: sum(rows.map((r) => r.risk_score)),
+    invoices: sorted,
+  }
 }
 
 function sum(values: number[]): number {
